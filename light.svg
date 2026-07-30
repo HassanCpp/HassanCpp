@@ -379,27 +379,27 @@
         <text fill="#475569" class="font-mono" font-size="12" y="21" font-weight="600" letter-spacing="1">CONNECT:</text>
 
         <!-- GitHub Button -->
-        <g class="connect-btn" transform="translate(95, 0)">
+        <g class="connect-btn" transform="translate(90, 0)">
           <a href="https://github.com/HassanCpp" target="_blank" style="text-decoration:none;">
-            <rect width="130" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
-            <path d="M112 11C107.58 11 104 14.58 104 19C104 22.53 106.29 25.53 109.47 26.59C109.87 26.66 110.02 26.42 110.02 26.2C110.02 26.01 110.01 25.5 110.01 24.83C107.78 25.31 107.31 23.75 107.31 23.75C106.95 22.82 106.42 22.57 106.42 22.57C105.69 22.07 106.48 22.08 106.48 22.08C107.29 22.14 107.71 22.91 107.71 22.91C108.43 24.14 109.59 23.79 110.05 23.58C110.12 23.06 110.33 22.7 110.56 22.5C108.78 22.3 106.91 21.61 106.91 18.54C106.91 17.67 107.22 16.95 107.73 16.39C107.65 16.19 107.38 15.38 107.81 14.28C107.81 14.28 108.48 14.07 110.01 15.11C110.65 14.93 111.33 14.84 112.01 14.84C112.69 14.84 113.37 14.93 114.01 15.11C115.54 14.07 116.21 14.28 116.21 14.28C116.64 15.38 116.37 16.19 116.29 16.39C116.8 16.95 117.11 17.67 117.11 18.54C117.11 21.62 115.23 22.3 113.44 22.5C113.73 22.75 113.99 23.24 113.99 24C113.99 25.09 113.98 25.97 113.98 26.2C113.98 26.42 114.13 26.67 114.54 26.59C117.71 25.53 120 22.53 120 19C120 14.58 116.42 11 112 11Z" fill="#0F172A"/>
-            <text x="168" y="20" fill="#0F172A" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">@HassanCpp</text>
+            <rect x="0" y="0" width="125" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
+            <path transform="translate(-102, -3)" d="M118 11C113.58 11 110 14.58 110 19C110 22.53 112.29 25.53 115.47 26.59C115.87 26.66 116.02 26.42 116.02 26.2C116.02 26.01 116.01 25.5 116.01 24.83C113.78 25.31 113.31 23.75 113.31 23.75C112.95 22.82 112.42 22.57 112.42 22.57C111.69 22.07 112.48 22.08 112.48 22.08C113.29 22.14 113.71 22.91 113.71 22.91C114.43 24.14 115.59 23.79 116.05 23.58C116.12 23.06 116.33 22.7 116.56 22.5C114.78 22.3 112.91 21.61 112.91 18.54C112.91 17.67 113.22 16.95 113.73 16.39C113.65 16.19 113.38 15.38 113.81 14.28C113.81 14.28 114.48 14.07 116.01 15.11C116.65 14.93 117.33 14.84 118.01 14.84C118.69 14.84 119.37 14.93 120.01 15.11C121.54 14.07 122.21 14.28 122.21 14.28C122.64 15.38 122.37 16.19 122.29 16.39C122.8 16.95 123.11 17.67 123.11 18.54C123.11 21.62 121.23 22.3 119.44 22.5C119.73 22.75 119.99 23.24 119.99 24C119.99 25.09 119.98 25.97 119.98 26.2C119.98 26.42 120.13 26.67 120.54 26.59C123.71 25.53 126 22.53 126 19C126 14.58 122.42 11 118 11Z" fill="#0F172A"/>
+            <text x="68" y="20" fill="#0F172A" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">@HassanCpp</text>
           </a>
         </g>
 
         <!-- LinkedIn Button -->
-        <g class="connect-btn" transform="translate(235, 0)">
+        <g class="connect-btn" transform="translate(225, 0)">
           <a href="https://www.linkedin.com/in/hassan-waqar-a44645343/" target="_blank" style="text-decoration:none;">
-            <rect width="115" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
-            <text x="292" y="20" fill="#D97706" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">LinkedIn ↗</text>
+            <rect x="0" y="0" width="115" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
+            <text x="57.5" y="20" fill="#D97706" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">LinkedIn ↗</text>
           </a>
         </g>
 
         <!-- Project Button -->
-        <g class="connect-btn" transform="translate(360, 0)">
+        <g class="connect-btn" transform="translate(350, 0)">
           <a href="https://github.com/HassanCpp/Document-engine" target="_blank" style="text-decoration:none;">
-            <rect width="175" height="32" rx="8" fill="#F1F5F9" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
-            <text x="447" y="20" fill="#059669" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">⚡ Document-Engine ↗</text>
+            <rect x="0" y="0" width="175" height="32" rx="8" fill="#F1F5F9" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
+            <text x="87.5" y="20" fill="#059669" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">⚡ Document-Engine ↗</text>
           </a>
         </g>
 
