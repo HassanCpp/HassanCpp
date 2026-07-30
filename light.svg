@@ -1,43 +1,43 @@
 <svg width="1180" height="610" viewBox="0 0 1180 610" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Light Background Base -->
-    <rect id="bg-rect" width="1180" height="610" rx="24" fill="#FFFFFF" />
+    <rect id="bg-rect" width="1180" height="610" rx="24" fill="#FAFAFA" />
     
-    <!-- Accent Moving Gradient (Light) -->
+    <!-- Accent Moving Gradient (Warm Amber / Gold Light) -->
     <linearGradient id="accent-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563EB">
-        <animate attributeName="stop-color" values="#2563EB; #06B6D4; #10B981; #2563EB" dur="8s" repeatCount="indefinite" />
+      <stop offset="0%" stop-color="#D97706">
+        <animate attributeName="stop-color" values="#D97706; #B45309; #059669; #D97706" dur="8s" repeatCount="indefinite" />
       </stop>
-      <stop offset="50%" stop-color="#06B6D4">
-        <animate attributeName="stop-color" values="#06B6D4; #10B981; #2563EB; #06B6D4" dur="8s" repeatCount="indefinite" />
+      <stop offset="50%" stop-color="#B45309">
+        <animate attributeName="stop-color" values="#B45309; #059669; #D97706; #B45309" dur="8s" repeatCount="indefinite" />
       </stop>
-      <stop offset="100%" stop-color="#10B981">
-        <animate attributeName="stop-color" values="#10B981; #2563EB; #06B6D4; #10B981" dur="8s" repeatCount="indefinite" />
+      <stop offset="100%" stop-color="#059669">
+        <animate attributeName="stop-color" values="#059669; #D97706; #B45309; #059669" dur="8s" repeatCount="indefinite" />
       </stop>
     </linearGradient>
 
-    <!-- Text ASCII Shifting Gradient (Blue -> Cyan) -->
+    <!-- Text ASCII Shifting Gradient (Gold / Bronze) -->
     <linearGradient id="ascii-grad-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1D4ED8" />
-      <stop offset="50%" stop-color="#0284C7" />
-      <stop offset="100%" stop-color="#06B6D4" />
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="50%" stop-color="#B45309" />
+      <stop offset="100%" stop-color="#047857" />
       <animateTransform attributeName="gradientTransform" type="rotate" values="0 0.5 0.5; 360 0.5 0.5" dur="12s" repeatCount="indefinite" />
     </linearGradient>
 
-    <!-- Glass Panel Border Gradient -->
+    <!-- Glass Panel Border Gradient (Light Gold) -->
     <linearGradient id="border-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(15, 23, 42, 0.15)" />
-      <stop offset="50%" stop-color="rgba(15, 23, 42, 0.04)" />
-      <stop offset="100%" stop-color="rgba(37, 99, 235, 0.25)" />
+      <stop offset="0%" stop-color="rgba(217, 119, 6, 0.3)" />
+      <stop offset="50%" stop-color="rgba(15, 23, 42, 0.05)" />
+      <stop offset="100%" stop-color="rgba(5, 150, 105, 0.3)" />
     </linearGradient>
 
-    <!-- Pill Border Glow -->
+    <!-- Pill Border Glow (Light Gold) -->
     <linearGradient id="pill-border-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.4"/>
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.4"/>
     </linearGradient>
 
-    <!-- Ambient Glow Filters -->
+    <!-- Ambient Warm Light Glow Filters -->
     <filter id="glow-heavy-light" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="30" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
@@ -68,14 +68,40 @@
     
     @keyframes floatAscii {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-6px); }
     }
     @keyframes cursorBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
     
-    .ascii-container { animation: floatAscii 5s ease-in-out indefinite; }
+    /* Clean non-overlapping Role Animations */
+    @keyframes roleCycle1 {
+      0%, 22% { opacity: 1; visibility: visible; }
+      24%, 100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes roleCycle2 {
+      0%, 24% { opacity: 0; visibility: hidden; }
+      26%, 47% { opacity: 1; visibility: visible; }
+      49%, 100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes roleCycle3 {
+      0%, 49% { opacity: 0; visibility: hidden; }
+      51%, 72% { opacity: 1; visibility: visible; }
+      74%, 100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes roleCycle4 {
+      0%, 74% { opacity: 0; visibility: hidden; }
+      76%, 97% { opacity: 1; visibility: visible; }
+      99%, 100% { opacity: 0; visibility: hidden; }
+    }
+    
+    .role-1 { animation: roleCycle1 12s infinite; }
+    .role-2 { animation: roleCycle2 12s infinite; }
+    .role-3 { animation: roleCycle3 12s infinite; }
+    .role-4 { animation: roleCycle4 12s infinite; }
+
+    .ascii-container { animation: floatAscii 5s ease-in-out infinite; }
     .cursor { animation: cursorBlink 0.9s infinite; }
     
     .pill {
@@ -83,23 +109,31 @@
       cursor: pointer;
     }
     .pill:hover {
-      filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.25));
+      filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.25));
       transform: translateY(-2px);
+    }
+    
+    .connect-btn {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .connect-btn:hover {
+      filter: drop-shadow(0 2px 8px rgba(217, 119, 6, 0.3));
     }
   </style>
 
   <!-- Canvas Base -->
-  <rect width="1180" height="610" rx="24" fill="#FFFFFF" />
+  <rect width="1180" height="610" rx="24" fill="#FAFAFA" />
 
-  <!-- Dynamic Ambient Radial Background Glows (Light Mode) -->
+  <!-- Dynamic Ambient Warm Background Glows (Light Mode) -->
   <g filter="url(#glow-heavy-light)">
-    <circle cx="200" cy="150" r="200" fill="#3B82F6" opacity="0.07">
-      <animate attributeName="cx" values="200; 260; 200" dur="10s" repeatCount="indefinite" />
-      <animate attributeName="cy" values="150; 200; 150" dur="12s" repeatCount="indefinite" />
+    <circle cx="220" cy="160" r="200" fill="#F59E0B" opacity="0.08">
+      <animate attributeName="cx" values="220; 270; 220" dur="10s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="160; 210; 160" dur="12s" repeatCount="indefinite" />
     </circle>
-    <circle cx="950" cy="450" r="240" fill="#06B6D4" opacity="0.08">
-      <animate attributeName="cx" values="950; 880; 950" dur="14s" repeatCount="indefinite" />
-      <animate attributeName="cy" values="450; 380; 450" dur="11s" repeatCount="indefinite" />
+    <circle cx="940" cy="440" r="240" fill="#10B981" opacity="0.07">
+      <animate attributeName="cx" values="940; 870; 940" dur="14s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="440; 370; 440" dur="11s" repeatCount="indefinite" />
     </circle>
   </g>
 
@@ -116,50 +150,50 @@
     <circle cx="20" cy="19" r="5" fill="#EF4444" opacity="0.8" />
     <circle cx="36" cy="19" r="5" fill="#F59E0B" opacity="0.8" />
     <circle cx="52" cy="19" r="5" fill="#10B981" opacity="0.8" />
-    <text x="205" y="23" fill="#475569" class="font-mono" font-size="11" text-anchor="middle" letter-spacing="1">HassanCpp.matrix.asc</text>
+    <text x="205" y="23" fill="#475569" class="font-mono" font-size="11" text-anchor="middle" letter-spacing="1">HassanCpp.knight.asc</text>
 
     <!-- Scanline Overlay -->
-    <rect x="1" y="39" width="408" height="490" fill="url(#scanline-pattern-light)" opacity="0.6" pointer-events="none" />
+    <rect x="1" y="39" width="408" height="490" fill="url(#scanline-pattern-light)" opacity="0.5" pointer-events="none" />
     
-    <!-- Moving Scanline Laser Beam -->
-    <line x1="0" y1="40" x2="410" y2="40" stroke="#06B6D4" stroke-width="2" opacity="0.4" filter="url(#glow-subtle-light)">
+    <!-- Moving Scanline Amber Beam -->
+    <line x1="0" y1="40" x2="410" y2="40" stroke="#D97706" stroke-width="2" opacity="0.4" filter="url(#glow-subtle-light)">
       <animate attributeName="y1" values="40; 520; 40" dur="6s" repeatCount="indefinite" />
       <animate attributeName="y2" values="40; 520; 40" dur="6s" repeatCount="indefinite" />
     </line>
 
-    <!-- Animated Floating ASCII Art Portrait Container -->
+    <!-- Animated Floating ASCII Art Container -->
     <g class="ascii-container">
-      <g transform="translate(20, 65)" fill="url(#ascii-grad-light)" class="font-mono" font-size="10.2" font-weight="600" letter-spacing="1.1">
+      <g transform="translate(18, 65)" fill="url(#ascii-grad-light)" class="font-mono" font-size="10.2" font-weight="600" letter-spacing="1.1">
         <!-- Line by Line Typing & Reveal -->
         <text y="20" opacity="0">
           <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.1s" fill="freeze" />
-          ██████████████████████████████████
+          ████████████████████████████████████
         </text>
         <text y="35" opacity="0">
           <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.25s" fill="freeze" />
-          ██  ┌──────────────────────────┐  ██
+          ██  ┌────────────────────────────┐  ██
         </text>
         <text y="50" opacity="0">
-          <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.4s" fill="freeze" />
-          ██  │  ▲    HASSAN WAQAR    ▲  │  ██
+          <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.4s" fill="freeze" />
+          ██  │   ⚔️  HASSAN WAQAR  ⚔️   │  ██
         </text>
         <text y="65" opacity="0">
-          <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.55s" fill="freeze" />
-          ██  │  █  @HassanCpp [PRO]  █  │  ██
+          <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.55s" fill="freeze" />
+          ██  │  🐱 @HassanCpp [KNIGHT] │  ██
         </text>
         <text y="80" opacity="0">
-          <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.7s" fill="freeze" />
-          ██  │  └────────────────────┘  │  ██
+          <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.7s" fill="freeze" />
+          ██  │  └──────────────────────┘  │  ██
         </text>
         <text y="95" opacity="0">
-          <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.85s" fill="freeze" />
-          ██  └──────────────────────────┘  ██
+          <animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.85s" fill="freeze" />
+          ██  └────────────────────────────┘  ██
         </text>
         <text y="110" opacity="0">
-          <animate attributeName="opacity" values="0;1" dur="0.2s" begin="1.0s" fill="freeze" />
-          ██████████████████████████████████
+          <animate attributeName="opacity" values="0;1" dur="0.4s" begin="1.0s" fill="freeze" />
+          ████████████████████████████████████
         </text>
-        <text y="132" opacity="0" fill="#2563EB">
+        <text y="132" opacity="0" fill="#D97706">
           <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.2s" fill="freeze" />
           /* FEATURED REPOSITORIES */
         </text>
@@ -176,18 +210,18 @@
           &gt; knowledgehubai-cloudflare (RAG)
         </text>
         
-        <!-- Large ASCII Graphic Frame -->
+        <!-- Frame -->
         <g transform="translate(5, 202)" font-size="9" fill="url(#ascii-grad-light)">
           <text y="15">     .  . .   . .. .. .. . . .  . </text>
           <text y="28">    / \ / \ / \ / \ / \ / \ / \ </text>
           <text y="41">   ( F | I | R | S | T | - | P )</text>
           <text y="54">    \_/ \_/ \_/ \_/ \_/ \_/ \_/ </text>
-          <text y="67">  ┌──────────────────────────────┐</text>
-          <text y="80">  │  &gt;_ WHY DOES IT EXIST?       │</text>
-          <text y="93">  │  &gt;_ HOW DOES IT WORK UNDER? │</text>
-          <text y="106">  │  &gt;_ BUILD IT FROM SCRATCH!   │</text>
-          <text y="119">  └──────────────────────────────┘</text>
-          <text y="135" fill="#059669">&gt; STATUS: LAHORE, PAKISTAN</text>
+          <text y="67">  ┌────────────────────────────────┐</text>
+          <text y="80">  │  &gt;_ WHY DOES IT EXIST?         │</text>
+          <text y="93">  │  &gt;_ HOW DOES IT WORK UNDER?   │</text>
+          <text y="106">  │  &gt;_ BUILD FROM FIRST-PRINCIPLES│</text>
+          <text y="119">  └────────────────────────────────┘</text>
+          <text y="135" fill="#059669">&gt; LOCATION: LAHORE, PAKISTAN</text>
         </g>
       </g>
     </g>
@@ -198,7 +232,7 @@
       <animate attributeName="opacity" values="1; 0.3; 1" dur="2s" repeatCount="indefinite" />
     </circle>
     <text x="50" y="497" fill="#0F172A" class="font-mono" font-size="11" font-weight="600">GITHUB: @HassanCpp</text>
-    <text x="375" y="497" fill="#2563EB" class="font-mono" font-size="11" font-weight="600" text-anchor="end">ONLINE</text>
+    <text x="375" y="497" fill="#D97706" class="font-mono" font-size="11" font-weight="600" text-anchor="end">ONLINE</text>
   </g>
 
   <!-- ==================== RIGHT SECTION: TERMINAL & DETAILS (62% Width) ==================== -->
@@ -214,162 +248,158 @@
     <text x="330" y="23" fill="#475569" class="font-mono" font-size="12" text-anchor="middle" letter-spacing="0.5">hassancpp.sh — zsh — 80x24</text>
 
     <!-- Terminal Main Content Area -->
-    <g transform="translate(32, 60)">
+    <g transform="translate(32, 55)">
       
       <!-- Greeting & Name -->
       <g>
-        <text x="0" y="25" fill="#0F172A" class="font-sans" font-size="28" font-weight="800">
+        <text x="0" y="24" fill="#0F172A" class="font-sans" font-size="28" font-weight="800">
           Hi 👋 I'm <tspan fill="url(#accent-grad-light)">Hassan Waqar</tspan>
         </text>
       </g>
 
-      <!-- Animated Typing Role Carousel (SMIL Switch) -->
-      <g transform="translate(0, 56)" class="font-mono" font-size="16.5" font-weight="600">
-        <text x="0" y="0" fill="#2563EB">&gt; </text>
+      <!-- Clean Non-Overlapping Animated Typing Role Carousel -->
+      <g transform="translate(0, 56)" class="font-mono" font-size="16" font-weight="600">
+        <text x="0" y="0" fill="#D97706">&gt; </text>
         <g transform="translate(20, 0)">
           <!-- Role 1 -->
-          <text fill="#0F172A" opacity="0">
-            <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.22;0.25;1" dur="12s" repeatCount="indefinite" />
+          <text fill="#0F172A" class="role-1" x="0" y="0">
             Full-Stack AI Developer
           </text>
           <!-- Role 2 -->
-          <text fill="#0F172A" opacity="0">
-            <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.25;0.47;0.50;1" dur="12s" repeatCount="indefinite" />
+          <text fill="#0F172A" class="role-2" x="0" y="0">
             Next.js 15 &amp; React Architect
           </text>
           <!-- Role 3 -->
-          <text fill="#0F172A" opacity="0">
-            <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.50;0.72;0.75;1" dur="12s" repeatCount="indefinite" />
+          <text fill="#0F172A" class="role-3" x="0" y="0">
             RAG &amp; Vector Search Developer
           </text>
           <!-- Role 4 -->
-          <text fill="#0F172A" opacity="0">
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.75;0.97;1" dur="12s" repeatCount="indefinite" />
+          <text fill="#0F172A" class="role-4" x="0" y="0">
             OCR Document Engine Developer
           </text>
 
           <!-- Blinking Cursor -->
-          <rect x="270" y="-14" width="9" height="18" fill="#2563EB" class="cursor" />
+          <rect x="275" y="-14" width="9" height="18" fill="#D97706" class="cursor" />
         </g>
       </g>
 
-      <!-- Sequential Reveal Profile Details -->
-      <g transform="translate(0, 95)" class="font-mono" font-size="13">
+      <!-- Profile Details -->
+      <g transform="translate(0, 92)" class="font-mono" font-size="13">
         <!-- Location -->
         <g transform="translate(0, 0)">
           <text fill="#475569">📍 Location:</text>
           <text x="120" fill="#0F172A" font-weight="500">Lahore, Pakistan</text>
         </g>
 
-        <!-- Status -->
-        <g transform="translate(0, 24)">
+        <!-- Education -->
+        <g transform="translate(0, 22)">
           <text fill="#475569">🎓 Education:</text>
           <text x="120" fill="#0F172A" font-weight="500">B.S. Computer Science Student</text>
         </g>
         
         <!-- Focus -->
-        <g transform="translate(0, 48)">
+        <g transform="translate(0, 44)">
           <text fill="#475569">⚡ Focus:</text>
-          <text x="120" fill="#2563EB" font-weight="600">RAG Systems, Cloudflare Edge &amp; Next.js 15</text>
+          <text x="120" fill="#D97706" font-weight="600">RAG Systems, Cloudflare Edge &amp; Next.js 15</text>
         </g>
 
         <!-- Projects -->
-        <g transform="translate(0, 72)">
+        <g transform="translate(0, 66)">
           <text fill="#475569">🚀 Projects:</text>
-          <text x="120" fill="#0284C7" font-weight="500">Document-Engine &amp; KnowledgeHub AI</text>
+          <text x="120" fill="#B45309" font-weight="500">Document-Engine &amp; KnowledgeHub AI</text>
         </g>
 
-        <!-- Email / Bio -->
-        <g transform="translate(0, 96)">
+        <!-- Mindset -->
+        <g transform="translate(0, 88)">
           <text fill="#475569">💡 Mindset:</text>
           <text x="120" fill="#059669" font-weight="600">First-Principles Engineering &amp; System Design</text>
         </g>
       </g>
 
       <!-- Horizontal Divider -->
-      <line x1="0" y1="225" x2="596" y2="225" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
+      <line x1="0" y1="212" x2="596" y2="212" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
 
       <!-- Skills Section Header -->
-      <g transform="translate(0, 252)">
-        <text fill="#0F172A" class="font-sans" font-size="14" font-weight="700" letter-spacing="0.5">CORE TECHNOLOGIES &amp; STACK</text>
+      <g transform="translate(0, 236)">
+        <text fill="#0F172A" class="font-sans" font-size="13" font-weight="700" letter-spacing="0.8">CORE TECHNOLOGIES &amp; STACK</text>
       </g>
 
       <!-- Glowing Skill Pills Grid -->
-      <g transform="translate(0, 268)">
+      <g transform="translate(0, 252)">
         <!-- Row 1 -->
         <g class="pill" transform="translate(0, 0)">
-          <rect width="104" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="52" y="18" fill="#1E40AF" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Next.js 15</text>
+          <rect width="104" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="52" y="18" fill="#78350F" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Next.js 15</text>
         </g>
         <g class="pill" transform="translate(112, 0)">
-          <rect width="78" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="39" y="18" fill="#1E40AF" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">React</text>
+          <rect width="78" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="39" y="18" fill="#78350F" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">React</text>
         </g>
         <g class="pill" transform="translate(198, 0)">
-          <rect width="104" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="52" y="18" fill="#1E40AF" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">TypeScript</text>
+          <rect width="104" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="52" y="18" fill="#78350F" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">TypeScript</text>
         </g>
         <g class="pill" transform="translate(310, 0)">
-          <rect width="86" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="43" y="18" fill="#1E40AF" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Node.js</text>
+          <rect width="86" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="43" y="18" fill="#78350F" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Node.js</text>
         </g>
         <g class="pill" transform="translate(404, 0)">
-          <rect width="90" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="45" y="18" fill="#1E40AF" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">MongoDB</text>
+          <rect width="90" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="45" y="18" fill="#78350F" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">MongoDB</text>
         </g>
 
         <!-- Row 2 -->
         <g class="pill" transform="translate(0, 36)">
-          <rect width="70" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="35" y="18" fill="#0284C7" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">RAG</text>
+          <rect width="70" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="35" y="18" fill="#92400E" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">RAG</text>
         </g>
         <g class="pill" transform="translate(78, 36)">
-          <rect width="104" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="52" y="18" fill="#0284C7" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">OpenAI API</text>
+          <rect width="104" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="52" y="18" fill="#92400E" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">OpenAI API</text>
         </g>
         <g class="pill" transform="translate(190, 36)">
-          <rect width="114" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="57" y="18" fill="#0284C7" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Cloudflare Edge</text>
+          <rect width="114" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="57" y="18" fill="#92400E" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Cloudflare Edge</text>
         </g>
         <g class="pill" transform="translate(312, 36)">
-          <rect width="86" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="43" y="18" fill="#0284C7" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Qdrant</text>
+          <rect width="86" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="43" y="18" fill="#92400E" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Qdrant</text>
         </g>
         <g class="pill" transform="translate(406, 36)">
-          <rect width="90" height="28" rx="14" fill="#EFF6FF" stroke="url(#pill-border-light)" stroke-width="1.2"/>
-          <text x="45" y="18" fill="#0284C7" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Docling OCR</text>
+          <rect width="90" height="28" rx="14" fill="#FEF3C7" stroke="url(#pill-border-light)" stroke-width="1.2"/>
+          <text x="45" y="18" fill="#92400E" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">Docling OCR</text>
         </g>
       </g>
 
       <!-- Bottom Horizontal Divider -->
-      <line x1="0" y1="365" x2="596" y2="365" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
+      <line x1="0" y1="345" x2="596" y2="345" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
 
-      <!-- Social Links Row -->
-      <g transform="translate(0, 385)">
-        <text fill="#475569" class="font-mono" font-size="12" y="24">CONNECT:</text>
+      <!-- Social Connect Buttons -->
+      <g transform="translate(0, 368)">
+        <text fill="#475569" class="font-mono" font-size="12" y="21" font-weight="600" letter-spacing="1">CONNECT:</text>
 
-        <!-- GitHub Icon Button -->
-        <g class="pill" transform="translate(100, 4)">
-          <a href="https://github.com/HassanCpp" target="_blank">
-            <rect width="125" height="32" rx="8" fill="#F1F5F9" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
-            <path d="M118 11C113.58 11 110 14.58 110 19C110 22.53 112.29 25.53 115.47 26.59C115.87 26.66 116.02 26.42 116.02 26.2C116.02 26.01 116.01 25.5 116.01 24.83C113.78 25.31 113.31 23.75 113.31 23.75C112.95 22.82 112.42 22.57 112.42 22.57C111.69 22.07 112.48 22.08 112.48 22.08C113.29 22.14 113.71 22.91 113.71 22.91C114.43 24.14 115.59 23.79 116.05 23.58C116.12 23.06 116.33 22.7 116.56 22.5C114.78 22.3 112.91 21.61 112.91 18.54C112.91 17.67 113.22 16.95 113.73 16.39C113.65 16.19 113.38 15.38 113.81 14.28C113.81 14.28 114.48 14.07 116.01 15.11C116.65 14.93 117.33 14.84 118.01 14.84C118.69 14.84 119.37 14.93 120.01 15.11C121.54 14.07 122.21 14.28 122.21 14.28C122.64 15.38 122.37 16.19 122.29 16.39C122.8 16.95 123.11 17.67 123.11 18.54C123.11 21.62 121.23 22.3 119.44 22.5C119.73 22.75 119.99 23.24 119.99 24C119.99 25.09 119.98 25.97 119.98 26.2C119.98 26.42 120.13 26.67 120.54 26.59C123.71 25.53 126 22.53 126 19C126 14.58 122.42 11 118 11Z" fill="#0F172A"/>
-            <text x="174" y="21" fill="#0F172A" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">@HassanCpp</text>
+        <!-- GitHub Button -->
+        <g class="connect-btn" transform="translate(95, 0)">
+          <a href="https://github.com/HassanCpp" target="_blank" style="text-decoration:none;">
+            <rect width="130" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
+            <path d="M112 11C107.58 11 104 14.58 104 19C104 22.53 106.29 25.53 109.47 26.59C109.87 26.66 110.02 26.42 110.02 26.2C110.02 26.01 110.01 25.5 110.01 24.83C107.78 25.31 107.31 23.75 107.31 23.75C106.95 22.82 106.42 22.57 106.42 22.57C105.69 22.07 106.48 22.08 106.48 22.08C107.29 22.14 107.71 22.91 107.71 22.91C108.43 24.14 109.59 23.79 110.05 23.58C110.12 23.06 110.33 22.7 110.56 22.5C108.78 22.3 106.91 21.61 106.91 18.54C106.91 17.67 107.22 16.95 107.73 16.39C107.65 16.19 107.38 15.38 107.81 14.28C107.81 14.28 108.48 14.07 110.01 15.11C110.65 14.93 111.33 14.84 112.01 14.84C112.69 14.84 113.37 14.93 114.01 15.11C115.54 14.07 116.21 14.28 116.21 14.28C116.64 15.38 116.37 16.19 116.29 16.39C116.8 16.95 117.11 17.67 117.11 18.54C117.11 21.62 115.23 22.3 113.44 22.5C113.73 22.75 113.99 23.24 113.99 24C113.99 25.09 113.98 25.97 113.98 26.2C113.98 26.42 114.13 26.67 114.54 26.59C117.71 25.53 120 22.53 120 19C120 14.58 116.42 11 112 11Z" fill="#0F172A"/>
+            <text x="168" y="20" fill="#0F172A" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">@HassanCpp</text>
           </a>
         </g>
 
         <!-- LinkedIn Button -->
-        <g class="pill" transform="translate(235, 4)">
-          <a href="https://www.linkedin.com/in/hassan-waqar-a44645343/" target="_blank">
-            <rect width="115" height="32" rx="8" fill="#F1F5F9" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
-            <text x="292" y="21" fill="#2563EB" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">LinkedIn ↗</text>
+        <g class="connect-btn" transform="translate(235, 0)">
+          <a href="https://www.linkedin.com/in/hassan-waqar-a44645343/" target="_blank" style="text-decoration:none;">
+            <rect width="115" height="32" rx="8" fill="#F1F5F9" stroke="rgba(217,119,6,0.3)" stroke-width="1"/>
+            <text x="292" y="20" fill="#D97706" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">LinkedIn ↗</text>
           </a>
         </g>
 
-        <!-- Portfolio Button -->
-        <g class="pill" transform="translate(360, 4)">
-          <a href="https://github.com/HassanCpp/Document-engine" target="_blank">
-            <rect width="175" height="32" rx="8" fill="#F1F5F9" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
-            <text x="447" y="21" fill="#059669" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">⚡ Document-Engine ↗</text>
+        <!-- Project Button -->
+        <g class="connect-btn" transform="translate(360, 0)">
+          <a href="https://github.com/HassanCpp/Document-engine" target="_blank" style="text-decoration:none;">
+            <rect width="175" height="32" rx="8" fill="#F1F5F9" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
+            <text x="447" y="20" fill="#059669" class="font-mono" font-size="11" font-weight="600" text-anchor="middle">⚡ Document-Engine ↗</text>
           </a>
         </g>
 
